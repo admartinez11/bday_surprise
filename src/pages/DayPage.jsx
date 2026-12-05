@@ -32,9 +32,8 @@ const DayPage = () => {
 
 	if (!day) return <Navigate to='/' replace />
 
-	// TODO: restore date lock
-	// const now = new Date()
-	// if (now < day.date) return <Navigate to='/' replace />
+	const now = new Date()
+	if (now < day.date) return <Navigate to='/countdown' replace />
 
 	const DayComponent = DAY_COMPONENTS[id]
 

@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Gift, Lock, CheckCircle2, ChevronRight, ArrowLeft } from 'lucide-react'
 import { useCountdown } from '@/hooks/useCountdown'
 import { useProgress } from '@/hooks/useProgress'
@@ -85,16 +86,57 @@ const DayCard = ({ day, index, isUnlocked, isCompleted }) => {
 	)
 }
 
+const CONFETTI_COLORS = ['#1a2744', '#5b8abf', '#e8785e', '#d4a853', '#ff6b9d', '#93C5FD', '#FCA5A5']
+
+const Confetti = () => (
+	<div className='fixed inset-0 pointer-events-none z-50'>
+		{[...Array(60)].map((_, i) => (
+			<motion.div
+				key={i}
+				className='absolute rounded-full'
+				style={{
+					left: `${Math.random() * 100}%`,
+					width: `${6 + Math.random() * 8}px`,
+					height: `${6 + Math.random() * 8}px`,
+					backgroundColor: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+				}}
+				initial={{ top: '-5%', rotate: 0, opacity: 1 }}
+				animate={{
+					top: '110%',
+					rotate: Math.random() * 720 - 360,
+					x: (Math.random() - 0.5) * 300,
+				}}
+				transition={{
+					duration: 2.5 + Math.random() * 2,
+					delay: Math.random() * 1.5,
+					ease: 'easeOut',
+				}}
+			/>
+		))}
+	</div>
+)
+
 const Dashboard = () => {
 	const timeLeft = useCountdown()
 	const { isCompleted } = useProgress()
+	const [showConfetti, setShowConfetti] = useState(false)
+	const [hasShownConfetti, setHasShownConfetti] = useState(false)
+
+	useEffect(() => {
+		if (timeLeft.passed && !hasShownConfetti) {
+			setShowConfetti(true)
+			setHasShownConfetti(true)
+			setTimeout(() => setShowConfetti(false), 5000)
+		}
+	}, [timeLeft.passed, hasShownConfetti])
 
 	const now = new Date()
-	const isDayUnlocked = () => true // TODO: restore date lock: now >= day.date
+	const isDayUnlocked = (day) => now >= day.date
 	const completedCount = DAYS.filter(d => isCompleted(d.id)).length
 
 	return (
 		<div className='min-h-screen flex flex-col'>
+			<AnimatePresence>{showConfetti && <Confetti />}</AnimatePresence>
 			<div className='flex-1 flex flex-col items-center px-4 py-10 sm:py-16'>
 				<motion.div
 					className='text-center mb-10 sm:mb-14'
@@ -108,17 +150,43 @@ const Dashboard = () => {
 					</Link>
 					<p className='text-ink-muted text-xs uppercase tracking-[0.3em] mb-4'>Una cuenta regresiva especial para ti</p>
 
-					<h1 className='text-4xl sm:text-6xl font-hand font-bold text-navy mb-1 leading-tight'>
-						{timeLeft.passed ? (
-							<>¡¡Feliz Cumpleaños!! <span className='inline-block animate-bounce'>🎂</span></>
-						) : timeLeft.days === 0 ? (
-							'¡Ya casi es hora!'
-						) : (
-							<>{timeLeft.days} {timeLeft.days === 1 ? 'Día' : 'Días'} Para Tu Cumpleaños</>
-						)}
-					</h1>
-					{!timeLeft.passed && (
-						<p className='text-navy/40 text-base mt-3 font-hand font-semibold tracking-wide'>14 de Diciembre</p>
+					{timeLeft.passed ? (
+						<motion.div
+							className='flex flex-col items-center'
+							initial={{ scale: 0.5, opacity: 0 }}
+							animate={{ scale: 1, opacity: 1 }}
+							transition={{ type: 'spring', stiffness: 150, damping: 12 }}
+						>
+							<motion.span
+								className='text-6xl sm:text-8xl mb-4'
+								animate={{ rotate: [0, -10, 10, -10, 0], scale: [1, 1.2, 1] }}
+								transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
+							>
+								🎂
+							</motion.span>
+							<h1 className='text-5xl sm:text-7xl font-hand font-bold text-navy mb-2 leading-tight text-center'>
+								¡¡Feliz Cumpleaños!!
+							</h1>
+							<motion.p
+								className='text-navy/50 text-lg font-hand mt-2'
+								initial={{ opacity: 0, y: 10 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={{ delay: 0.5 }}
+							>
+								¡Hoy es tu día especial, disfruta demasiado, te amo! 🎉
+							</motion.p>
+						</motion.div>
+					) : (
+						<>
+							<h1 className='text-4xl sm:text-6xl font-hand font-bold text-navy mb-1 leading-tight'>
+								{timeLeft.days === 0 ? (
+									'¡Ya casi es hora!'
+								) : (
+									<>{timeLeft.days} {timeLeft.days === 1 ? 'Día' : 'Días'} Para Tu Cumpleaños</>
+								)}
+							</h1>
+							<p className='text-navy/40 text-base mt-3 font-hand font-semibold tracking-wide'>14 de Diciembre</p>
+						</>
 					)}
 				</motion.div>
 
