@@ -10,7 +10,7 @@ export const DAYS = [
 	{
 		id: 1,
 		title: 'Día 1',
-		subtitle: '25 cosas que amo de ti',
+		subtitle: 'una lista bonita',
 		icon: 'Gift',
 		date: new Date(2026, 11, 9),
 	},
