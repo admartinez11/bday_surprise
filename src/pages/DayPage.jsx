@@ -1,6 +1,7 @@
 import { useParams, Navigate } from 'react-router-dom'
 import { DAYS } from '@/data/content'
 import BackButton from '@/components/BackButton'
+import Day0Crossword from '@/components/days/Day0Crossword'
 import Day1Puzzle from '@/components/days/Day1Puzzle'
 import Day2Playlist from '@/components/days/Day2Playlist'
 import Day3Bouquet from '@/components/days/Day3Bouquet'
@@ -9,19 +10,21 @@ import Day5Birthday from '@/components/days/Day5Birthday'
 import { useProgress } from '@/hooks/useProgress'
 
 const DAY_COMPONENTS = {
-	1: Day1Puzzle,
-	2: Day2Playlist,
-	3: Day3Bouquet,
-	4: Day4Wishes,
-	5: Day5Birthday,
+	1: Day0Crossword,
+	2: Day1Puzzle,
+	3: Day2Playlist,
+	4: Day3Bouquet,
+	5: Day4Wishes,
+	6: Day5Birthday,
 }
 
 const COUNTDOWN_LABELS = {
-	1: '-5 días para tu cumple',
-	2: '-4 días para tu cumple',
-	3: '-3 días para tu cumple',
-	4: '-2 días para tu cumple',
-	5: '-1 día para tu cumple',
+	1: '-6 días para tu cumple',
+	2: '-5 días para tu cumple',
+	3: '-4 días para tu cumple',
+	4: '-3 días para tu cumple',
+	5: '-2 días para tu cumple',
+	6: '-1 día para tu cumple',
 }
 
 const DayPage = () => {
@@ -33,7 +36,7 @@ const DayPage = () => {
 	if (!day) return <Navigate to='/' replace />
 
 	const now = new Date()
-	if (now < day.date) return <Navigate to='/countdown' replace />
+	// if (now < day.date) return <Navigate to='/countdown' replace />
 
 	const DayComponent = DAY_COMPONENTS[id]
 
