@@ -1,7 +1,6 @@
 import { useParams, Navigate } from 'react-router-dom'
 import { DAYS } from '@/data/content'
 import BackButton from '@/components/BackButton'
-import DayChessMate from '@/components/days/DayChessMate'
 import Day0Crossword from '@/components/days/Day0Crossword'
 import Day1Puzzle from '@/components/days/Day1Puzzle'
 import Day2Playlist from '@/components/days/Day2Playlist'
@@ -11,23 +10,21 @@ import Day5Birthday from '@/components/days/Day5Birthday'
 import { useProgress } from '@/hooks/useProgress'
 
 const DAY_COMPONENTS = {
-	1: DayChessMate,
-	2: Day0Crossword,
-	3: Day1Puzzle,
-	4: Day2Playlist,
-	5: Day3Bouquet,
-	6: Day4Wishes,
-	7: Day5Birthday,
+	1: Day0Crossword,
+	2: Day1Puzzle,
+	3: Day2Playlist,
+	4: Day3Bouquet,
+	5: Day4Wishes,
+	6: Day5Birthday,
 }
 
 const COUNTDOWN_LABELS = {
-	1: '-7 días para tu cumple',
-	2: '-6 días para tu cumple',
-	3: '-5 días para tu cumple',
-	4: '-4 días para tu cumple',
-	5: '-3 días para tu cumple',
-	6: '-2 días para tu cumple',
-	7: '-1 día para tu cumple',
+	1: '-6 días para tu cumple',
+	2: '-5 días para tu cumple',
+	3: '-4 días para tu cumple',
+	4: '-3 días para tu cumple',
+	5: '-2 días para tu cumple',
+	6: '-1 día para tu cumple',
 }
 
 const DayPage = () => {
