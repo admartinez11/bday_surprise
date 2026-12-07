@@ -1,6 +1,6 @@
 export const BIRTHDAY_DATE = new Date('2026-12-14T00:00:00')
 
-export const COUNTDOWN_START = new Date('2026-12-09T00:00:00')
+export const COUNTDOWN_START = new Date('2026-12-08T00:00:00')
 
 export const SPOTIFY_URL = 'https://open.spotify.com/playlist/0Bp8M6oBcaezw8K39iEIAt?si=0ce96109982b4161&pt=595083982d264abd925f32296dfac439'
 
@@ -10,41 +10,48 @@ export const DAYS = [
 	{
 		id: 1,
 		title: 'Día 1',
+		subtitle: 'Una partida especial',
+		icon: 'Gift',
+		date: new Date(2026, 11, 8),
+	},
+	{
+		id: 2,
+		title: 'Día 2',
 		subtitle: '25 cosas que amo de ti',
 		icon: 'Gift',
 		date: new Date(2026, 11, 9),
 	},
 	{
-		id: 2,
-		title: 'Día 2',
+		id: 3,
+		title: 'Día 3',
 		subtitle: 'Una pequeña sorpresa te espera',
 		icon: 'Gift',
 		date: new Date(2026, 11, 10),
 	},
 	{
-		id: 3,
-		title: 'Día 3',
+		id: 4,
+		title: 'Día 4',
 		subtitle: 'Algo especial para ti',
 		icon: 'Gift',
 		date: new Date(2026, 11, 11),
 	},
 	{
-		id: 4,
-		title: 'Día 4',
+		id: 5,
+		title: 'Día 5',
 		subtitle: '¿Estás listo?',
 		icon: 'Gift',
 		date: new Date(2026, 11, 12),
 	},
 	{
-		id: 5,
-		title: 'Día 5',
+		id: 6,
+		title: 'Día 6',
 		subtitle: 'Ya casi...',
 		icon: 'Gift',
 		date: new Date(2026, 11, 13),
 	},
 	{
-		id: 6,
-		title: 'Día 6',
+		id: 7,
+		title: 'Día 7',
 		subtitle: 'El gran día llegó',
 		icon: 'Gift',
 		date: new Date(2026, 11, 14),
